@@ -4,8 +4,9 @@
 
 Black-and-white liquid-glass Android video player (LibVLC) — local files +
 network streams, draggable glass tab bar, MX-style player controls.
+New purple “L” play logo in v1.7; app interior stays black-and-white.
 
-**Version 1.6** (versionCode 8, package `com.luma.player`)
+**Version 1.7** (versionCode 9, package `com.luma.player`)
 
 Created by **Walid Hossain** — Instagram [@phobifez](https://www.instagram.com/phobifez)
 

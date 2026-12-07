@@ -82,7 +82,7 @@ import java.util.Locale;
 import java.util.Random;
 
 /**
- * Lumama v1.6 — black-and-white liquid-glass LibVLC player.
+ * Lumama v1.7 — black-and-white liquid-glass LibVLC player.
  * UI rebuilt to match the user's design reference: splash, home cards,
  * player overlay with side menu, settings, accessibility, quick panel.
  * Local files + direct HTTP/HTTPS streams only. Player only: no remote
@@ -1857,7 +1857,7 @@ public class MainActivity extends Activity {
     private void showAboutDialog() {
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.addView(text("Lumama 1.6\nPlay Beyond Limits\n\n"
+        content.addView(text("Lumama 1.7\nPlay Beyond Limits\n\n"
                 + "Created by Walid Hossain", 15, Color.WHITE, false));
         AlertDialog dialog = glassDialog("About", content);
         content.addView(dialogButtons(dialog, "Instagram: @phobifez", () -> {
@@ -1914,7 +1914,7 @@ public class MainActivity extends Activity {
         list.addView(appearance);
         list.addView(sectionLabel("About"));
         LinearLayout about = glassGroup();
-        about.addView(settingRow("▶", "Lumama 1.6", "Created by Walid Hossain",
+        about.addView(settingRow("▶", "Lumama 1.7", "Created by Walid Hossain",
                 v -> showAboutDialog()));
         about.addView(settingRow("◎", "Instagram", "@phobifez", v -> {
             try {
