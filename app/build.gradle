@@ -1,0 +1,24 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.luma.player'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.luma.player'
+        minSdk 23
+        targetSdk 34
+        versionCode 7
+        versionName '1.5'
+        // Manual VM build ships arm64-v8a native libs only (see README).
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+}
+
+dependencies {
+    implementation 'org.videolan.android:libvlc-all:3.6.0'
+}

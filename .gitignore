@@ -1,0 +1,7 @@
+build/signer/
+build/work/
+build/deps/
+*.apk
+*.idsig
+icon-options/
+RELEASE_NOTES_v1.5.md
