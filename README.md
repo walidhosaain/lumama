@@ -1,11 +1,11 @@
-# LUMA PLAYER
+# Lumama
 
-![LUMA PLAYER icon](icon-master-1024.png)
+![Lumama icon](icon-master-1024.png)
 
 Black-and-white liquid-glass Android video player (LibVLC) — local files +
 network streams, draggable glass tab bar, MX-style player controls.
 
-**Version 1.5** (versionCode 7, package `com.luma.player`)
+**Version 1.6** (versionCode 8, package `com.luma.player`)
 
 Created by **Walid Hossain** — Instagram [@phobifez](https://www.instagram.com/phobifez)
 
@@ -78,11 +78,11 @@ bash build/build.sh
 
 If no keystore exists, the script generates one with that password (a fresh
 signer, so the result installs as a different app signature than the
-released APK). Output: `luma-player.apk`.
+released APK). Output: `lumama.apk`.
 
 ## Licence
 
-The LUMA PLAYER app code in this repository is licensed under the MIT
+The Lumama app code in this repository is licensed under the MIT
 Licence (see [LICENSE](LICENSE)).
 
 This app uses **LibVLC** by VideoLAN, which is licensed under the GNU Lesser

@@ -4,4 +4,4 @@ build/deps/
 *.apk
 *.idsig
 icon-options/
-RELEASE_NOTES_v1.5.md
+RELEASE_NOTES_v*.md

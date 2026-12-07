@@ -1,5 +1,5 @@
 #!/bin/bash
-# Manual LUMA PLAYER build (no Gradle): aapt2 + javac + d8 + zipalign + apksigner.
+# Manual Lumama build (no Gradle): aapt2 + javac + d8 + zipalign + apksigner.
 # Toolchain: JDK 17, Android SDK platform-34, build-tools 34.0.0.
 # Native libs: arm64-v8a only (from libvlc-all 3.6.0 AAR in build/deps/).
 set -e
@@ -40,8 +40,8 @@ echo "--- aapt2 link ---"
   --extra-packages org.videolan \
   --min-sdk-version 23 \
   --target-sdk-version 34 \
-  --version-code 7 \
-  --version-name 1.5 \
+  --version-code 8 \
+  --version-name 1.6 \
   -A "$DEPS/aar/assets" \
   "$WORK/compiled/app.zip" "$WORK/compiled/libvlc.zip"
 
@@ -91,15 +91,15 @@ fi
 if [ ! -f "$KEYSTORE" ]; then
   "$JDK/keytool" -genkeypair -keystore "$KEYSTORE" -storepass "$LUMA_KEYSTORE_PASS" \
     -keypass "$LUMA_KEYSTORE_PASS" -alias luma -keyalg RSA -keysize 2048 -validity 10000 \
-    -dname "CN=Walid Hossain, O=LUMA PLAYER, C=BD"
+    -dname "CN=Walid Hossain, O=Lumama, C=BD"
   echo "generated persisted signer identity"
 fi
 export PATH="$JDK:$BT:$PATH"
 "$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass "pass:$LUMA_KEYSTORE_PASS" \
   --key-pass "pass:$LUMA_KEYSTORE_PASS" --ks-key-alias luma \
-  --out "$ROOT/luma-player.apk" "$WORK/aligned.apk"
-"$BT/apksigner" verify --verbose "$ROOT/luma-player.apk"
+  --out "$ROOT/lumama.apk" "$WORK/aligned.apk"
+"$BT/apksigner" verify --verbose "$ROOT/lumama.apk"
 echo "--- badging ---"
-"$BT/aapt2" dump badging "$ROOT/luma-player.apk"
-ls -lh "$ROOT/luma-player.apk"
-sha256sum "$ROOT/luma-player.apk"
+"$BT/aapt2" dump badging "$ROOT/lumama.apk"
+ls -lh "$ROOT/lumama.apk"
+sha256sum "$ROOT/lumama.apk"

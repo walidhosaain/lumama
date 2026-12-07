@@ -82,7 +82,7 @@ import java.util.Locale;
 import java.util.Random;
 
 /**
- * LUMA PLAYER v1.5 — black-and-white liquid-glass LibVLC player.
+ * Lumama v1.6 — black-and-white liquid-glass LibVLC player.
  * UI rebuilt to match the user's design reference: splash, home cards,
  * player overlay with side menu, settings, accessibility, quick panel.
  * Local files + direct HTTP/HTTPS streams only. Player only: no remote
@@ -316,7 +316,7 @@ public class MainActivity extends Activity {
         play.setGravity(Gravity.CENTER);
         play.setShadowLayer(dp(18), 0, 0, Color.WHITE);
         col.addView(play);
-        TextView name = text("LUMA PLAYER", 34, Color.WHITE, true);
+        TextView name = text("Lumama", 34, Color.WHITE, true);
         name.setGravity(Gravity.CENTER);
         name.setLetterSpacing(0.08f);
         LinearLayout.LayoutParams nlp = wrap();
@@ -694,7 +694,7 @@ public class MainActivity extends Activity {
         exitImmersive();
         FrameLayout root = shell("Home");
         LinearLayout col = screenColumn(root, "Home", true);
-        col.addView(headerRow("LUMA PLAYER", false, null));
+        col.addView(headerRow("Lumama", false, null));
         ScrollView scroll = new ScrollView(this);
         LinearLayout cards = new LinearLayout(this);
         cards.setOrientation(LinearLayout.VERTICAL);
@@ -1842,7 +1842,7 @@ public class MainActivity extends Activity {
     private void showOverflowMenu() {
         String[] values = {"Open URL", "Local Videos", "Downloads", "Favorites",
                 "Quick Panel", "About"};
-        showChoiceDialog("LUMA PLAYER", values, i -> {
+        showChoiceDialog("Lumama", values, i -> {
             switch (i) {
                 case 0: showOpenUrlDialog(); break;
                 case 1: openVideoFile(); break;
@@ -1857,7 +1857,7 @@ public class MainActivity extends Activity {
     private void showAboutDialog() {
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.addView(text("LUMA PLAYER 1.5\nPlay Beyond Limits\n\n"
+        content.addView(text("Lumama 1.6\nPlay Beyond Limits\n\n"
                 + "Created by Walid Hossain", 15, Color.WHITE, false));
         AlertDialog dialog = glassDialog("About", content);
         content.addView(dialogButtons(dialog, "Instagram: @phobifez", () -> {
@@ -1914,7 +1914,7 @@ public class MainActivity extends Activity {
         list.addView(appearance);
         list.addView(sectionLabel("About"));
         LinearLayout about = glassGroup();
-        about.addView(settingRow("▶", "LUMA PLAYER 1.5", "Created by Walid Hossain",
+        about.addView(settingRow("▶", "Lumama 1.6", "Created by Walid Hossain",
                 v -> showAboutDialog()));
         about.addView(settingRow("◎", "Instagram", "@phobifez", v -> {
             try {
@@ -2768,7 +2768,7 @@ public class MainActivity extends Activity {
                         getSystemService(Context.NOTIFICATION_SERVICE);
                 if (nm != null) {
                     nm.createNotificationChannel(new NotificationChannel(
-                            "luma_playback", "LUMA PLAYER playback",
+                            "luma_playback", "Lumama playback",
                             NotificationManager.IMPORTANCE_LOW));
                 }
                 builder = new Notification.Builder(this, "luma_playback");
@@ -2781,7 +2781,7 @@ public class MainActivity extends Activity {
                     | (Build.VERSION.SDK_INT >= 23
                     ? PendingIntent.FLAG_IMMUTABLE : 0);
             Notification notification = builder
-                    .setContentTitle("LUMA PLAYER")
+                    .setContentTitle("Lumama")
                     .setContentText(title)
                     .setSmallIcon(android.R.drawable.ic_media_play)
                     .setContentIntent(PendingIntent.getActivity(
